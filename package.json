@@ -9,7 +9,8 @@
     "render:transition": "remotion render src/index.ts XToMTransition out/x-to-m-transition.mp4",
     "render:playmark": "remotion render src/index.ts PlayMarkBuild out/play-mark-build.mp4",
     "render:sparkbadge": "remotion render src/index.ts SparkBurstBadge out/spark-burst-badge.mp4",
-    "render:andal": "remotion render src/index.ts AndalLogoBuild out/andal-logo-build.mp4"
+    "render:andal": "remotion render src/index.ts AndalLogoBuild out/andal-logo-build.mp4",
+    "render:andalshine": "remotion render src/index.ts AndalShineIntro out/andal-shine-intro.mp4"
   },
   "keywords": [],
   "author": "",

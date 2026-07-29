@@ -5,6 +5,7 @@ import {XToMTransition} from './XToMTransition';
 import {PlayMarkBuild} from './PlayMarkBuild';
 import {SparkBurstBadge} from './SparkBurstBadge';
 import {AndalLogoBuild} from './AndalLogoBuild';
+import {AndalShineIntro} from './AndalShineIntro';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -45,6 +46,14 @@ export const RemotionRoot: React.FC = () => {
         id="AndalLogoBuild"
         component={AndalLogoBuild}
         durationInFrames={990}
+        fps={60}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="AndalShineIntro"
+        component={AndalShineIntro}
+        durationInFrames={390}
         fps={60}
         width={1920}
         height={1080}
