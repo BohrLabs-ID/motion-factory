@@ -43,7 +43,6 @@ settles beneath it.
 | E | **Capsule particles** (~30–40) | white rounded-rectangle "pills", varied sizes; the raw matter |
 | F | **Play-mark** | rounded-triangle play button with a folded top-left corner (paper-fold shading) |
 | G | **Assembly rings** | concentric rings that pulse outward from the mark on ignition |
-| H | **Wordmark** | `WWW.RENDERFOREST.COM`, wide letter-spacing, thin caps |
 
 ---
 
@@ -106,8 +105,6 @@ Timings are targets — prioritize the *feel* of each transition over exact seco
 - Rings finish fading; glow settles. The mark holds centered with a **very subtle
   idle** — a slow breathing scale (`1.0 ↔ 1.015`, ~4s cycle) or a faint glow pulse
   so the frame never feels frozen.
-- **Wordmark (H)** `WWW.RENDERFOREST.COM` **rises in** from ~8px below with a fade
-  (`opacity 0→1`, `y +8→0`, `easeOutExpo`), letters optionally **staggered** left-to-right.
 - Hold to the end. If looped, reset via a clean cross-fade — never a hard cut.
 - *Feeling:* calm confidence. The brand, landed.
 

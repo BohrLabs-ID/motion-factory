@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motion Graphic Gallery</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0f0f12;
+    --card-bg: #1a1a1e;
+    --border: #2a2a2f;
+    --text: #f2f2f2;
+    --muted: #9a9aa2;
+    --accent: #6d5dfc;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px 24px 80px;
+  }
+
+  header {
+    max-width: 1200px;
+    margin: 0 auto 32px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  section {
+    max-width: 1200px;
+    margin: 0 auto 48px;
+  }
+
+  section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .card video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    background: #000;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .card .label {
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 24px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+  }
+
+  .modal-content video {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .modal-close:hover {
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Motion Graphic Gallery</h1>
+  <p>Click a video to view it larger.</p>
+</header>
+
+<section>
+  <h2>Sample Video</h2>
+  <div class="gallery" id="samplesGallery"></div>
+</section>
+
+<section>
+  <h2>AI-generated Video</h2>
+  <div class="gallery" id="outGallery"></div>
+</section>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <video id="modalVideo" controls autoplay loop playsinline></video>
+  </div>
+</div>
+
+<script>
+  const sampleVideos = [
+    "Motion graphic sample-1.mov",
+    "Motion graphic sample-2.mov",
+    "Motion graphic sample-3.mov",
+    "Motion graphic sample-4.mov",
+    "Motion graphic sample-5.mov",
+    "Motion graphic sample-6.mov",
+    "Motion graphic sample-8.mov"
+  ];
+
+  const outVideos = [
+    "play-mark-build.mp4",
+    "andal-shine-intro.mp4",
+    "x-company-reveal.mp4",
+    "x-to-m-transition.mp4",
+    "spark-burst-badge.mp4",
+    "andal-logo-build.mp4"
+  ];
+
+  function toLabel(filename) {
+    return filename
+      .replace(/\.(mp4|mov)$/i, "")
+      .split("-")
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  }
+
+  const modalOverlay = document.getElementById("modalOverlay");
+  const modalVideo = document.getElementById("modalVideo");
+  const modalClose = document.getElementById("modalClose");
+
+  function renderGallery(containerId, folder, filenames) {
+    const gallery = document.getElementById(containerId);
+
+    filenames.forEach(filename => {
+      const src = `${folder}/${filename}`;
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const video = document.createElement("video");
+      video.src = src;
+      video.autoplay = true;
+      video.loop = true;
+      video.muted = true;
+      video.playsInline = true;
+
+      const label = document.createElement("div");
+      label.className = "label";
+      label.textContent = toLabel(filename);
+
+      card.appendChild(video);
+      card.appendChild(label);
+      gallery.appendChild(card);
+
+      card.addEventListener("click", () => openModal(src));
+    });
+  }
+
+  renderGallery("samplesGallery", "samples", sampleVideos);
+  renderGallery("outGallery", "out", outVideos);
+
+  function openModal(src) {
+    modalVideo.src = src;
+    modalOverlay.classList.add("open");
+    modalVideo.play();
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove("open");
+    modalVideo.pause();
+    modalVideo.src = "";
+  }
+
+  modalClose.addEventListener("click", closeModal);
+  modalOverlay.addEventListener("click", (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+</script>
+
+</body>
+</html>
