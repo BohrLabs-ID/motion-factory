@@ -6,6 +6,7 @@ import {PlayMarkBuild} from './PlayMarkBuild';
 import {SparkBurstBadge} from './SparkBurstBadge';
 import {AndalLogoBuild} from './AndalLogoBuild';
 import {AndalShineIntro} from './AndalShineIntro';
+import {SamsungWordmarkIgnition} from './SamsungWordmarkIgnition';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -54,6 +55,14 @@ export const RemotionRoot: React.FC = () => {
         id="AndalShineIntro"
         component={AndalShineIntro}
         durationInFrames={390}
+        fps={60}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SamsungWordmarkIgnition"
+        component={SamsungWordmarkIgnition}
+        durationInFrames={660}
         fps={60}
         width={1920}
         height={1080}
