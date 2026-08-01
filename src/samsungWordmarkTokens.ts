@@ -4,9 +4,9 @@ export const tokens = {
   bg: '#f5f6f8',
   gridLine: '#d8dee8',
 
-  // Palette of ink.
-  trace: '#2b2f38', // graphite trace line
-  flood: '#1c1f26', // charcoal flood fill
+  // Palette of ink — blue from the first stroke (dots, trace, flood).
+  trace: '#1428A0', // Samsung signature blue trace line
+  flood: '#1428A0', // Samsung signature blue flood fill
   igniteFrom: '#1428A0', // Samsung signature blue (gradient start)
   igniteTo: '#0a1a5c', // deep blue (gradient end)
   sheen: '#ffffff',
